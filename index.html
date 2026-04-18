@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jorden Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 505 TEACHER LOCKOUT -->
+    <div id="banScreen" style="display:none;">
+        <h1>505 SECURITY ERROR</h1>
+        <h2>TEACHER DETECTED</h2>
+        <p>Access from @legacytraditionalschool.org has been revoked.</p>
+        <input type="password" id="backdoor" onkeydown="unban(event)" placeholder="...">
+    </div>
+
+    <!-- ACCESS LOCK SCREEN -->
+    <div id="lockScreen">
+        <div class="lock-box" id="requestState">
+            <h1>Private Access</h1>
+            <p>Invite-only hub. Enter email to apply.</p>
+            <input type="email" id="dummyEmail" placeholder="your@email.com">
+            <button onclick="fakeRequest()">Request Access</button>
+            <p style="font-size: 0.7rem; color: #444; cursor: pointer; margin-top:10px;" onclick="showPasscodeState()">Already have a code?</p>
+        </div>
+        <div class="lock-box" id="passcodeState" style="display:none;">
+            <h1>Enter Code</h1>
+            <input type="password" id="finalCode" placeholder="••••••••">
+            <button onclick="checkFinalCode()">Unlock</button>
+            <button onclick="showRequestState()" style="background:none; color:#444;">Back</button>
+        </div>
+    </div>
+
+    <!-- BOOT SCREEN -->
+    <div id="boot" style="display:none;">
+        <h1>Players of Right Now</h1>
+        <p>made by your favorite person</p>
+    </div>
+
+    <!-- MAIN HUB -->
+    <div id="main" style="display:none;">
+        <div id="home">
+            <h1>Jorden Hub</h1>
+            <div class="menu">
+                <button onclick="openPage('games')">🎮 Games</button>
+                <button onclick="openPage('proxy')">🌐 Proxy</button>
+                <button onclick="cloakTab()" style="background:#2e7d32;">🚀 Ghost Tab</button>
+                <button onclick="disguise('Classes', 'https://gstatic.com')">🎭 Disguise</button>
+            </div>
+        </div>
+
+        <!-- GAMES -->
+        <div id="games" class="page">
+            <button onclick="openPage('home')">⬅ Back</button>
+            <h2>Built-in Arcade</h2>
+            <button onclick="playSnake()">🐍 Snake</button>
+            <button onclick="playPong()">🏓 Pong</button>
+            <button onclick="playDodge()">🚀 Dodge</button>
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+        </div>
+
+        <!-- PROXY -->
+        <div id="proxy" class="page">
+            <button onclick="openPage('home')">⬅ Back</button>
+            <input id="proxyInput" placeholder="Enter URL (google.com)">
+            <button onclick="launchProxy()">Go</button>
+            <iframe id="proxyFrame"></iframe>
+        </div>
+    </div>
+
+    <button id="panicBtn" onclick="panic()">📄 Study Mode</button>
+    <script src="app.js"></script>
+</body>
+</html>
